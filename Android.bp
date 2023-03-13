@@ -75,6 +75,7 @@ cc_defaults {
     },
 
     cflags: [
+        "-DBINDER_WITH_KERNEL_IPC",
         "-Wall",
         "-Werror",
     ],

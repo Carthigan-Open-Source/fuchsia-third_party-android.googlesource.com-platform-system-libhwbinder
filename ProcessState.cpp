@@ -417,7 +417,7 @@ ProcessState::ProcessState(size_t mmapSize)
         }
     }
 
-#ifdef __ANDROID__
+#ifdef BINDER_WITH_KERNEL_IPC
     LOG_ALWAYS_FATAL_IF(mDriverFD < 0, "Binder driver could not be opened. Terminating.");
 #endif
 }

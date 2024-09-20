@@ -106,6 +106,7 @@ cc_library {
     visibility: [
         ":__subpackages__",
         "//vendor:__subpackages__",
+        "//visibility:any_system_partition",
     ],
 }
 
@@ -136,6 +137,7 @@ cc_library_static {
         "com.android.btservices",
         "com.android.media",
         "com.android.media.swcodec",
+        "com.android.nfcservices",
         "com.android.tethering",
     ],
     min_sdk_version: "29",
@@ -148,14 +150,6 @@ cc_defaults {
         android: {
             lto: {
                 thin: true,
-            },
-        },
-    },
-    arch: {
-        // TODO(b/254713216): undefined symbol in BufferedTextOutput::getBuffer
-        riscv64: {
-            lto: {
-                thin: false,
             },
         },
     },
